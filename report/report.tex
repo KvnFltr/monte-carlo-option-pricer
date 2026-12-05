@@ -42,7 +42,10 @@
 \title{\textbf{Monte Carlo Pricing of European Options}\\[4pt]
   \large Convergence, Variance Reduction and Greeks\\ against the Black--Scholes Benchmark}
 \author{Kevin Feltrin}
-\date{November 2026}
+% DOI of the archived version of this report (Zenodo); empty until it is reserved.
+\newcommand{\reportdoi}{}
+\date{Technical report, December 2026%
+  \ifx\reportdoi\empty\else\\[2pt]{\small DOI: \href{https://doi.org/\reportdoi}{\reportdoi}}\fi}
 
 \begin{document}
 \maketitle
@@ -65,10 +68,11 @@ reduces the variance by a factor of \AsianVRFCV, and a randomised quasi-Monte Ca
 decays as $N^{\SlopeRQMC}$. Random numbers come from the counter-based generator Philox4x32-10, which makes
 every result bitwise reproducible whatever the number of threads. Code, tests and the scripts producing every
 figure and table of this report are available at \repo.
-\end{abstract}
 
-\tableofcontents
-\bigskip
+\medskip
+\noindent\textbf{Keywords:} Monte Carlo simulation, option pricing, Black--Scholes, variance reduction,
+control variates, Greeks, common random numbers, quasi-Monte Carlo, reproducible parallel computing.
+\end{abstract}
 
 % =====================================================================================================
 \section{Introduction}
@@ -369,8 +373,9 @@ indistinguishable from the measured RMSE: their ratio lies between \SeOverRmseMi
 $N \ge 2^{10}$, so the error bars reported by the pricer can be trusted.
 
 \Cref{fig:convergence}(b) checks the 95\% confidence intervals. For $N \ge 2^{14}$ the empirical coverage lies
-between \CoverageMin{} and \CoverageMax, within the binomial fluctuation range expected from \Replications{}
-replications. At small sample sizes the asymptotic interval is too optimistic: with $2^7$ paths the combined
+between \CoverageMin{} and \CoverageMax. With \Replications{} replications an empirical coverage has a standard
+deviation of $\sqrt{0.95 \cdot 0.05/500} \approx 0.010$, so these 28 values, which deviate from 0.95 by at most
+2.5 standard deviations, are consistent with the nominal level. At small sample sizes the asymptotic interval is too optimistic: with $2^7$ paths the combined
 estimator covers the true price in only about 90\% of the runs, because the regression coefficient is
 estimated from 64 pairs and the payoff distribution is strongly skewed. \Cref{fig:running} shows a single run
 of increasing size; thanks to the counter-based generator, each point is the exact prefix of the next.
@@ -460,7 +465,7 @@ clearly. With independent draws the error grows as $h^{-1}$ for Delta and $h^{-2
 shrinks; the best attainable RMSE is \BestDeltaIndepRmse{} for Delta (at $h/S_0 \approx \BestDeltaIndepH$) and
 \BestGammaIndepRmse{} for Gamma. With CRN the Delta error is flat for small bumps and equal to that of the
 pathwise estimator (\DeltaPathwiseRmse), until the $\mathcal{O}(h^2)$ bias takes over beyond a few percent of
-the spot. The CRN Gamma error decreases as $h^{-1/2}$, reaches its minimum \BestGammaRmse{} around
+the spot. As the bump grows, the CRN Gamma error decreases as $h^{-1/2}$, reaches its minimum \BestGammaRmse{} around
 $h/S_0 \approx \BestGammaH$, then increases with the bias. At this optimal bump the CRN estimator beats the
 likelihood-ratio Gamma (RMSE \GammaLikelihoodRatioRmse), which is unbiased but noisy. The practical lesson is
 that, with common random numbers, finite differences are a robust default for first-order Greeks with a small
@@ -548,7 +553,7 @@ RMSE within a few percent, and the confidence intervals reach their nominal cove
 thousand paths. Variance reduction changes the constant, not the rate, and must be judged on efficiency rather
 than variance alone: combining antithetic variates with a control variate on the terminal price divides the
 cost of a given accuracy by \EffBoth{} at the money, and a well-chosen control (the geometric Asian option) by
-more than a thousand for an arithmetic Asian. For Greeks, common random numbers are not an optimisation but a
+more than a thousand for an at-the-money arithmetic Asian. For Greeks, common random numbers are not an optimisation but a
 requirement, and the bump size must be chosen according to the smoothness of the payoff.
 
 Natural extensions of this code base are models without exact simulation, such as Heston's stochastic
