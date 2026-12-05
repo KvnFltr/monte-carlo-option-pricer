@@ -42,8 +42,8 @@
 \title{\textbf{Monte Carlo Pricing of European Options}\\[4pt]
   \large Convergence, Variance Reduction and Greeks\\ against the Black--Scholes Benchmark}
 \author{Kevin Feltrin}
-% DOI of the archived version of this report (Zenodo); empty until it is reserved.
-\newcommand{\reportdoi}{}
+% DOI of the archived version of this report (Zenodo).
+\newcommand{\reportdoi}{10.5281/zenodo.24870789}
 \date{Technical report, December 2026%
   \ifx\reportdoi\empty\else\\[2pt]{\small DOI: \href{https://doi.org/\reportdoi}{\reportdoi}}\fi}
 
@@ -561,6 +561,11 @@ volatility \citep{heston1993}, where the discretisation bias has to be balanced 
 American options with the Longstaff--Schwartz regression \citep{longstaff2001}; multidimensional Sobol' points
 with a Brownian bridge; and adjoint algorithmic differentiation, which delivers all pathwise Greeks at a small
 multiple of the cost of the price \citep{giles2006}.
+
+\section*{Code availability}
+The source code, the tests and the scripts that produce every figure, table and number of this report are
+available at \repo{} under the MIT licence. Version 1.0.0 of the repository, from which this report was built,
+is archived together with the report on Zenodo (\href{https://doi.org/\reportdoi}{doi:\reportdoi}).
 
 \appendix
 \section{Reproducing the results}\label{app:reproduce}

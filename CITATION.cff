@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the technical report below."
+title: "Monte Carlo Option Pricer"
+type: software
+authors:
+  - family-names: Feltrin
+    given-names: Kevin
+    orcid: "https://orcid.org/0009-0003-2603-4057"
+repository-code: "https://github.com/KvnFltr/monte-carlo-option-pricer"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-05"
+keywords:
+  - Monte Carlo simulation
+  - option pricing
+  - Black-Scholes
+  - variance reduction
+  - control variates
+  - Greeks
+  - common random numbers
+  - quasi-Monte Carlo
+preferred-citation:
+  type: report
+  title: "Monte Carlo Pricing of European Options"
+  authors:
+    - family-names: Feltrin
+      given-names: Kevin
+      orcid: "https://orcid.org/0009-0003-2603-4057"
+  doi: "10.5281/zenodo.24870789"
+  url: "https://doi.org/10.5281/zenodo.24870789"
+  publisher:
+    name: Zenodo
+  year: 2026
+  month: 12
